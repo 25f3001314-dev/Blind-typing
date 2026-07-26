@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blind Typing - Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1>Blind Typing — Practice</h1>
+      </div>
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>BlindType — Bina Dekhe Type Karo</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+      <style>
+        :root{
+          --bg:#14161c;
+          --surface:#1c1f27;
+          --surface2:#242833;
+          --text:#eef0f3;
+          --muted:#8790a3;
+          --accent:#ffb454;
+          --good:#6bcf7f;
+          --bad:#ff6b6b;
+          --l-pinky:#ff6b6b;
+          --l-ring:#ffb454;
+          --l-middle:#ffe066;
+          --l-index:#6bcf7f;
+          --r-index:#5ee6c3;
+          --r-middle:#5ac8fa;
+          --r-ring:#8c7bff;
+          --r-pinky:#ff7bd0;
+        }
+        *{box-sizing:border-box;}
+        html,body{margin:0;padding:0;}
+        body{
+          background:
+            radial-gradient(circle at 15% -10%, #23273350, transparent 45%),
+            radial-gradient(circle at 100% 10%, #1c2a2650, transparent 40%),
+            var(--bg);
+          color:var(--text);
+          font-family:'Inter',sans-serif;
+          min-height:100vh;
+          padding:32px 20px 60px;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+        }
+        .wrap{width:100%;max-width:920px;}
+
+        header{text-align:center;margin-bottom:28px;}
+        header h1{
+          font-family:'Space Grotesk',sans-serif;
+          font-size:clamp(28px,5vw,42px);
+          margin:0 0 6px;
+          letter-spacing:-0.02em;
+        }
+        header h1 span{color:var(--accent);} 
+        header p{color:var(--muted);margin:0;font-size:14px;}
+
+        .panel{
+          background:var(--surface);
+          border:1px solid #2c303c;
+          border-radius:16px;
+          padding:20px;
+          margin-bottom:18px;
+        }
+
+        .controls{
+          display:flex;
+          flex-wrap:wrap;
+          gap:8px;
+          justify-content:center;
+          margin-bottom:20px;
+        }
+        .chip{
+          background:var(--surface2);
+          border:1px solid #333849;
+          color:var(--muted);
+          padding:8px 16px;
+          border-radius:999px;
+          font-size:13px;
+          font-weight:500;
+          cursor:pointer;
+          transition:all .15s ease;
+        }
+        .chip:hover{color:var(--text);border-color:#454b5f;}
+        .chip.active{
+          background:var(--accent);
+          color:#1a1408;
+          border-color:var(--accent);
+          font-weight:600;
+        }
+
+        .stats-bar{
+          display:flex;
+          justify-content:space-between;
+          gap:12px;
+          margin-bottom:14px;
+          flex-wrap:wrap;
+        }
+        .stat{
+          flex:1;
+          min-width:80px;
+          text-align:center;
+          background:var(--surface2);
+          border-radius:10px;
+          padding:10px 8px;
+        }
+        .stat .num{
+          font-family:'JetBrains Mono',monospace;
+          font-size:20px;
+          font-weight:600;
+          color:var(--accent);
+        }
+        .stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+
+        #promptBox{
+          font-family:'JetBrains Mono',monospace;
+          font-size:22px;
+          line-height:1.9;
+          letter-spacing:0.5px;
+          padding:22px;
+          background:var(--surface2);
+          border-radius:12px;
+          min-height:110px;
+          cursor:text;
+          user-select:none;
+          transition:filter .3s ease;
+        }
+        #promptBox.blurred span:not(.current):not(.done){filter:blur(4px);opacity:.4;}
+        #promptBox span{position:relative;color:var(--muted);}
+        #promptBox span.correct{color:var(--good);} 
+        #promptBox span.incorrect{color:var(--bad);background:#ff6b6b22;border-radius:3px;}
+        #promptBox span.current{
+          color:var(--text);
+          border-bottom:2px solid var(--accent);
+        }
+        #promptBox span.current::after{
+          content:'';
+          position:absolute;left:0;right:0;bottom:-2px;height:2px;
+          background:var(--accent);
+          animation:blink 1s step-start infinite;
+        }
+        @keyframes blink{50%{opacity:0;}}
+
+        .shake{animation:shake .18s ease}
+        @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}100%{transform:translateX(0)}}
+
+        #hiddenInput{
+          position:absolute;
+          opacity:0;
+          pointer-events:none;
+        }
+
+        .hint-row{
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          margin-top:10px;
+          font-size:12px;
+          color:var(--muted);
+        }
+        .hint-row button{
+          background:none;
+          border:1px solid #333849;
+          color:var(--muted);
+          padding:6px 12px;
+          border-radius:8px;
+          font-size:12px;
+          cursor:pointer;
+        }
+        .hint-row button:hover{color:var(--text);border-color:#454b5f;}
+        .hint-row button.on{color:var(--accent);border-color:var(--accent);}
+
+        /* keyboard */
+        #kbd{
+          display:flex;
+          flex-direction:column;
+          gap:6px;
+          align-items:center;
+          margin-top:6px;
+        }
+        .row{display:flex;gap:6px;}
+        .key{
+          width:42px;height:42px;
+          border-radius:8px;
+          background:var(--surface2);
+          border:1px solid #333849;
+          display:flex;align-items:center;justify-content:center;
+          font-family:'JetBrains Mono',monospace;
+          font-size:14px;
+          color:var(--muted);
+          transition:all .12s ease;
+          text-transform:lowercase;
+        }
+        .key.space{width:220px;}
+        .key.wide{width:64px;}
+        .key.next{
+          transform:translateY(-3px) scale(1.08);
+          box-shadow:0 6px 18px -4px currentColor;
+          color:#0d0d0f;
+          font-weight:700;
+        }
+        .legend{
+          display:flex;
+          flex-wrap:wrap;
+          gap:10px;
+          justify-content:center;
+          margin-top:16px;
+          font-size:11px;
+          color:var(--muted);
+        }
+        .legend span{display:flex;align-items:center;gap:5px;}
+        .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+        .result{
+          text-align:center;
+          padding:10px 0 4px;
+        }
+        .result .big{
+          font-family:'Space Grotesk',sans-serif;
+          font-size:44px;
+          font-weight:700;
+          color:var(--accent);
+        }
+        .result p{color:var(--muted);font-size:13px;margin-top:4px;}
+        .restart-btn{
+          margin-top:14px;
+          background:var(--accent);
+          color:#1a1408;
+          border:none;
+          padding:12px 26px;
+          border-radius:10px;
+          font-weight:600;
+          font-size:14px;
+          cursor:pointer;
+          font-family:'Inter',sans-serif;
+        }
+        .restart-btn:hover{filter:brightness(1.08);}
+
+        @media(max-width:640px){
+          #kbd{display:none;}
+          #promptBox{font-size:17px;padding:16px;}
+        }
+      </style>
+      </head>
+      <body>
+      <div class="wrap">
+        <header>
+          <h1>Blind<span>Type</span></h1>
+          <p>don't see keyboard just type</p>
+        </header>
+
+        <div class="panel">
+          <div class="controls" id="categoryChips"></div>
+
+          <div class="stats-bar">
+            <div class="stat"><div class="num" id="statWpm">0</div><div class="lbl">WPM</div></div>
+            <div class="stat"><div class="num" id="statAcc">100%</div><div class="lbl">Accuracy</div></div>
+            <div class="stat"><div class="num" id="statTime">0s</div><div class="lbl">Time</div></div>
+            <div class="stat"><div class="num" id="statErr">0</div><div class="lbl">Mistakes</div></div>
+          </div>
+
+          <div id="promptBox" tabindex="0"></div>
+          <input id="hiddenInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+          <div class="hint-row">
+            <span>Click box pe, phir seedha type karna shuru karo</span>
+            <button id="focusToggle">Focus Mode: OFF</button>
+          </div>
+        </div>
+
+        <div class="panel" id="resultPanel" style="display:none;">
+          <div class="result">
+            <div class="big" id="resWpm">0 WPM</div>
+            <p id="resDetail">—</p>
+            <button class="restart-btn" id="restartBtn">Naya Round ▸</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="kbd"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--l-pinky)"></i>Left Pinky</span>
+            <span><i class="dot" style="background:var(--l-ring)"></i>Left Ring</span>
+            <span><i class="dot" style="background:var(--l-middle)"></i>Left Middle</span>
+            <span><i class="dot" style="background:var(--l-index)"></i>Left Index</span>
+            <span><i class="dot" style="background:var(--r-index)"></i>Right Index</span>
+            <span><i class="dot" style="background:var(--r-middle)"></i>Right Middle</span>
+            <span><i class="dot" style="background:var(--r-ring)"></i>Right Ring</span>
+            <span><i class="dot" style="background:var(--r-pinky)"></i>Right Pinky</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+      /* ---------------- content ---------------- */
+      const CONTENT = {
+        "Home Row": [
+          "asdf jkl; asdf jkl; fj fj dk dk sl sl a; a;",
+          "as a lad had a flask; ask a lass; a jak fell",
+          "dad had a salad; a glass fell; jak asks a lass"
+        ],
+        "Common Words": [
+          "the quick brown fox jumps over the lazy dog near the old wooden gate",
+          "she sells sea shells beside the calm blue shore every single morning",
+          "practice makes progress not perfect so keep typing without any fear",
+          "good habits build slowly one small step every single quiet day"
+        ],
+        "Hinglish": [
+          "aaj mausam bahut accha hai chalo bahar ghumne chalte hain",
+          "yeh assignment kal tak submit karna hai jaldi shuru karo",
+          "bina dekhe type karna practice se hi aata hai himmat mat haro",
+          "chai peete peete code likhna sabse zyada maza deta hai"
+        ],
+        "Python": [
+          "def get_path(matrix, start, end): return bfs(matrix, start, end)",
+          "for key, value in data.items(): print(key, value)",
+          "import numpy as np; arr = np.array([1, 2, 3, 4, 5])",
+          "if __name__ == '__main__': main()"
+        ]
+      };
+
+      let currentCategory = "Home Row";
+      let promptText = "";
+      let typedIndex = 0;
+      let mistakes = 0;
+      let totalKeystrokes = 0;
+      let startTime = null;
+      let timerInterval = null;
+      let finished = false;
+      let focusMode = false;
+
+      /* ---------------- finger map ---------------- */
+      const FINGER = {
+        '`':'l-pinky','1':'l-pinky','q':'l-pinky','a':'l-pinky','z':'l-pinky',
+        '2':'l-ring','w':'l-ring','s':'l-ring','x':'l-ring',
+        '3':'l-middle','e':'l-middle','d':'l-middle','c':'l-middle',
+        '4':'l-index','5':'l-index','r':'l-index','t':'l-index','f':'l-index','g':'l-index','v':'l-index','b':'l-index',
+        '6':'r-index','7':'r-index','y':'r-index','u':'r-index','h':'r-index','j':'r-index','n':'r-index','m':'r-index',
+        '8':'r-middle','i':'r-middle','k':'r-middle',',':'r-middle',
+        '9':'r-ring','o':'r-ring','l':'r-ring','.':'r-ring',
+        '0':'r-pinky','-':'r-pinky','p':'r-pinky',';':'r-pinky','/':'r-pinky',"'":'r-pinky','[':'r-pinky',']':'r-pinky',
+        ' ':'l-index'
+      };
+
+      const ROWS = [
+        ['1','2','3','4','5','6','7','8','9','0','-'],
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l',';'],
+        ['z','x','c','v','b','n','m',',','.','/']
+      ];
+
+      /* ---------------- build UI ---------------- */
+      const chipsEl = document.getElementById('categoryChips');
+      Object.keys(CONTENT).forEach(cat=>{
+        const c = document.createElement('div');
+        c.className = 'chip' + (cat===currentCategory ? ' active':'');
+        c.textContent = cat;
+        c.onclick = ()=>{ currentCategory = cat;
+          [...chipsEl.children].forEach(x=>x.classList.remove('active'));
+          c.classList.add('active');
+          newRound();
+        };
+        chipsEl.appendChild(c);
+      });
+
+      const kbdEl = document.getElementById('kbd');
+      ROWS.forEach(row=>{
+        const r = document.createElement('div');
+        r.className='row';
+        row.forEach(ch=>{
+          const k = document.createElement('div');
+          k.className='key';
+          k.dataset.key = ch;
+          k.textContent = ch;
+          r.appendChild(k);
+        });
+        kbdEl.appendChild(r);
+      });
+      const spaceRow = document.createElement('div');
+      spaceRow.className='row';
+      const spaceKey = document.createElement('div');
+      spaceKey.className='key space';
+      spaceKey.dataset.key=' ';
+      spaceKey.textContent='space';
+      spaceRow.appendChild(spaceKey);
+      kbdEl.appendChild(spaceRow);
+
+      const promptBox = document.getElementById('promptBox');
+      const hiddenInput = document.getElementById('hiddenInput');
+      const focusToggle = document.getElementById('focusToggle');
+
+      function pickText(){
+        const arr = CONTENT[currentCategory];
+        return arr[Math.floor(Math.random()*arr.length)];
+      }
+
+      function renderPrompt(){
+        promptBox.innerHTML = '';
+        [...promptText].forEach((ch,i)=>{
+          const span = document.createElement('span');
+          span.textContent = ch;
+          if(i===typedIndex) span.classList.add('current');
+          promptBox.appendChild(span);
+        });
+        highlightNextKey();
+      }
+
+      function highlightNextKey(){
+        document.querySelectorAll('.key').forEach(k=>{
+          k.classList.remove('next');
+          k.style.color='var(--muted)';
+        });
+        if(typedIndex >= promptText.length) return;
+        const nextChar = promptText[typedIndex].toLowerCase();
+        const finger = FINGER[nextChar];
+        const keyEl = [...document.querySelectorAll('.key')].find(k=>k.dataset.key===nextChar);
+        if(keyEl && finger){
+          keyEl.classList.add('next');
+          keyEl.style.color = `var(--${finger})`;
+        }
+      }
+
+      function newRound(){
+        promptText = pickText();
+        typedIndex = 0;
+        mistakes = 0;
+        totalKeystrokes = 0;
+        startTime = null;
+        finished = false;
+        clearInterval(timerInterval);
+        document.getElementById('statWpm').textContent='0';
+        document.getElementById('statAcc').textContent='100%';
+        document.getElementById('statTime').textContent='0s';
+        document.getElementById('statErr').textContent='0';
+        document.getElementById('resultPanel').style.display='none';
+        hiddenInput.value='';
+        renderPrompt();
+        hiddenInput.focus();
+      }
+
+      function updateStats(){
+        const elapsed = startTime ? (Date.now()-startTime)/1000 : 0;
+        document.getElementById('statTime').textContent = Math.floor(elapsed)+'s';
+        const words = typedIndex/5;
+        const minutes = elapsed/60 || 1/60;
+        const wpm = Math.round(words/minutes) || 0;
+        document.getElementById('statWpm').textContent = wpm;
+        const acc = totalKeystrokes ? Math.round(((totalKeystrokes-mistakes)/totalKeystrokes)*100) : 100;
+        document.getElementById('statAcc').textContent = Math.max(acc,0)+'%';
+        document.getElementById('statErr').textContent = mistakes;
+      }
+
+      function finishRound(){
+        finished = true;
+        clearInterval(timerInterval);
+        const elapsed = (Date.now()-startTime)/1000;
+        const wpm = Math.round((promptText.length/5)/(elapsed/60));
+        const acc = totalKeystrokes ? Math.round(((totalKeystrokes-mistakes)/totalKeystrokes)*100) : 100;
+        document.getElementById('resWpm').textContent = wpm+' WPM';
+        document.getElementById('resDetail').textContent = `${acc}% accuracy · ${mistakes} mistakes · ${elapsed.toFixed(1)}s`;
+        document.getElementById('resultPanel').style.display='block';
+        document.querySelectorAll('.key').forEach(k=>{k.classList.remove('next'); k.style.color='var(--muted)';});
+      }
+
+      promptBox.addEventListener('click', ()=> hiddenInput.focus());
+
+      hiddenInput.addEventListener('keydown', (e)=>{
+        if(finished) return;
+        if(e.key === 'Backspace'){
+          e.preventDefault();
+          if(typedIndex>0){
+            typedIndex--;
+            const span = promptBox.children[typedIndex];
+            span.classList.remove('correct','incorrect','done');
+            span.classList.add('current');
+            if(promptBox.children[typedIndex+1]) promptBox.children[typedIndex+1].classList.remove('current');
+            highlightNextKey();
+          }
+          return;
+        }
+        if(e.key.length !== 1) return;
+        e.preventDefault();
+
+        if(!startTime){
+          startTime = Date.now();
+          timerInterval = setInterval(updateStats, 400);
+        }
+
+        const expected = promptText[typedIndex];
+        const span = promptBox.children[typedIndex];
+        totalKeystrokes++;
+
+        if(e.key === expected){
+          // correct: mark done and advance
+          span.classList.add('correct','done');
+          span.classList.remove('current');
+          typedIndex++;
+          if(typedIndex < promptText.length){
+            promptBox.children[typedIndex].classList.add('current');
+            highlightNextKey();
+          } else {
+            finishRound();
+          }
+        } else {
+          // incorrect: don't advance the cursor; require correct key to proceed
+          span.classList.add('incorrect');
+          // visual cue
+          span.classList.add('shake');
+          setTimeout(()=>span.classList.remove('shake'),180);
+          mistakes++;
+          // keep the current span as active so user must correct it
+          highlightNextKey();
+        }
+        updateStats();
+      });
+
+      focusToggle.addEventListener('click', ()=>{
+        focusMode = !focusMode;
+        promptBox.classList.toggle('blurred', focusMode);
+        focusToggle.classList.toggle('on', focusMode);
+        focusToggle.textContent = 'Focus Mode: ' + (focusMode ? 'ON' : 'OFF');
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', newRound);
+      window.addEventListener('load', ()=>{ newRound(); hiddenInput.focus(); });
+      </script>
+      </body>
+      </html>
+      <button id="next">Next</button>
+    </section>
+
+    <section id="results" class="hidden">
+      <h2>Result</h2>
+      <div id="resultText"></div>
+      <button id="retry">Retry</button>
+    </section>
+
+    <section id="teacherDashboard" class="hidden">
+      <h2>Teacher Dashboard</h2>
+      <div id="teacherInfo">(only visible to teachers)</div>
+      <table id="usersTable">
+        <thead><tr><th>Username</th><th>Role</th><th>Last activity</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>Recent Progress</h3>
+      <div id="progressList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
